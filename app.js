@@ -316,7 +316,7 @@ $form.addEventListener("submit", (e) => {
 	e.preventDefault();
 	$dialog.close();
 	createChar();
-  $btncreate.remove()
+	$btncreate.remove();
 });
 
 $nameInput.addEventListener("input", () => {
@@ -328,21 +328,7 @@ for (let i = 0; i < $characterSelector.length; i++) {
 	$characterSelector[i].addEventListener("change", (e) => {
 		currentCharacter = e.currentTarget.value;
 		$previewClass.textContent = currentCharacter.toUpperCase();
-		if (currentCharacter == "warrior") {
-			$character.innerHTML = SVG_CHARS.warrior;
-		}
-		if (currentCharacter == "mage") {
-			$character.innerHTML = SVG_CHARS.mage;
-		}
-		if (currentCharacter == "rog") {
-			$character.innerHTML = SVG_CHARS.rog;
-		}
-		if (currentCharacter == "robber") {
-			$character.innerHTML = SVG_CHARS.robber;
-		}
-		if (currentCharacter == "child") {
-			$character.innerHTML = SVG_CHARS.child;
-		}
+		$character.innerHTML = SVG_CHARS[currentCharacter];
 	});
 }
 
@@ -365,21 +351,7 @@ $life.addEventListener("input", () => {
 
 function createChar() {
 	console.log(currentCharacter);
-	if (currentCharacter == "warrior") {
-		$cardArt.innerHTML = SVG_CHARS.warrior;
-	}
-	if (currentCharacter == "mage") {
-		$cardArt.innerHTML = SVG_CHARS.mage;
-	}
-	if (currentCharacter == "rog") {
-		$cardArt.innerHTML = SVG_CHARS.rog;
-	}
-	if (currentCharacter == "robber") {
-		$cardArt.innerHTML = SVG_CHARS.robber;
-	}
-	if (currentCharacter == "child") {
-		$cardArt.innerHTML = SVG_CHARS.child;
-	}
+	$cardArt.innerHTML = SVG_CHARS[currentCharacter];
 	$cardName.textContent = currentName;
 	$cardClass.textContent = currentCharacter.toUpperCase();
 	$cardStr.textContent = currentStr;
